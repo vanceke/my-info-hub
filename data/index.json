@@ -1,0 +1,75 @@
+{
+  "categories": [
+    {
+      "name": "生活",
+      "count": 1
+    },
+    {
+      "name": "旅遊",
+      "count": 1
+    },
+    {
+      "name": "美食",
+      "count": 1
+    },
+    {
+      "name": "技術",
+      "count": 1
+    }
+  ],
+  "articles": [
+    {
+      "title": "每週居家整理清單",
+      "file": "sample-life.md",
+      "path": "content/生活/sample-life.md",
+      "category": "生活",
+      "tags": [
+        "生活",
+        "居家",
+        "清單"
+      ],
+      "date": "2026-12-12",
+      "description": "週末花一個小時，把家裡維持在舒服的狀態。"
+    },
+    {
+      "title": "新加坡五天四夜行程筆記",
+      "file": "sample-travel.md",
+      "path": "content/旅遊/sample-travel.md",
+      "category": "旅遊",
+      "tags": [
+        "旅遊",
+        "新加坡",
+        "自由行"
+      ],
+      "date": "2026-12-08",
+      "description": "2027 年 1 月底新加坡自由行，住 Hotel Mi Bencoolen。"
+    },
+    {
+      "title": "家常番茄炒蛋（不出水版）",
+      "file": "sample-food.md",
+      "path": "content/美食/sample-food.md",
+      "category": "美食",
+      "tags": [
+        "美食",
+        "食譜",
+        "家常菜"
+      ],
+      "date": "2026-11-28",
+      "description": ""
+    },
+    {
+      "title": "AI 助理 SKILL 撰寫筆記",
+      "file": "sample-ai-skill.md",
+      "path": "content/技術/sample-ai-skill.md",
+      "category": "技術",
+      "tags": [
+        "技術",
+        "AI",
+        "SKILL",
+        "Python"
+      ],
+      "date": "2026-12-14",
+      "description": "把重複的工作流程寫成 SKILL，讓 AI 助理每次都照同樣步驟做。"
+    }
+  ]
+}

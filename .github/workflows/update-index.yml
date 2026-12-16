@@ -1,0 +1,53 @@
+# 每次 push 到 main 且 content/（或索引腳本）有變更時，
+# 自動重建 data/index.json，有差異才 commit + push。
+#
+# 不會無限循環的原因：
+#   1. 本 workflow 只 commit data/index.json，不在下方 paths 範圍內；
+#   2. 用 GITHUB_TOKEN 推送的 commit 本來就不會再觸發 workflow。
+#
+# 需要：Settings → Actions → General → Workflow permissions → Read and write permissions
+
+name: Update article index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "scripts/build_index.py"
+  workflow_dispatch: # 也可以在 Actions 頁面手動執行
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-index
+  cancel-in-progress: false
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build data/index.json
+        run: python scripts/build_index.py
+
+      - name: Commit and push if changed
+        run: |
+          if [ -z "$(git status --porcelain -- data/index.json)" ]; then
+            echo "data/index.json 沒有變動，不需要 commit。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/index.json
+          git commit -m "chore: 自動更新文章索引 data/index.json"
+          git pull --rebase origin main
+          git push origin HEAD:main

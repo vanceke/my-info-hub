@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 不希望被搜尋引擎收錄（僅為禮貌性要求，非安全機制） -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>我的資訊庫</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+  <!-- highlight.js 程式碼高亮主題（固定版本） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- ===== 密碼遮罩畫面：驗證通過前只顯示這一層 ===== -->
+  <div id="lock" class="lock">
+    <form id="lockForm" class="lock-card" autocomplete="off">
+      <div class="lock-icon" aria-hidden="true">🔒</div>
+      <h1 class="lock-title site-title">我的資訊庫</h1>
+      <p class="lock-desc">這是私人筆記，請輸入密碼後瀏覽</p>
+      <input id="password" class="lock-input" type="password" placeholder="請輸入密碼"
+             aria-label="密碼" autocomplete="current-password" required autofocus>
+      <button id="lockBtn" class="btn btn-primary lock-btn" type="submit">進入</button>
+      <p id="lockError" class="lock-error" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- ===== 主畫面：驗證通過後才顯示 ===== -->
+  <div id="app" class="app" hidden>
+
+    <!-- 手機版頂部列（含漢堡選單） -->
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="開啟選單" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <a href="#" class="topbar-title site-title">我的資訊庫</a>
+    </header>
+
+    <!-- 左側邊欄 -->
+    <aside id="sidebar" class="sidebar" aria-label="文章目錄">
+      <div class="brand">
+        <a href="#" class="brand-link"><span aria-hidden="true">📚</span> <span class="site-title">我的資訊庫</span></a>
+      </div>
+      <div class="search-box">
+        <input id="search" class="search-input" type="search" placeholder="搜尋標題或標籤…" aria-label="搜尋文章">
+        <kbd class="search-hint" title="按 / 快速搜尋">/</kbd>
+      </div>
+      <nav id="tree" class="tree"></nav>
+      <div class="sidebar-foot">
+        <span id="countInfo" class="count-info"></span>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button" title="清除本次登入並回到密碼畫面">🔒 鎖定</button>
+      </div>
+    </aside>
+    <div id="backdrop" class="backdrop" hidden></div>
+
+    <!-- 右側主要內容區 -->
+    <main id="main" class="main">
+      <article id="article" class="article"></article>
+      <footer class="site-footer">
+        <span class="site-title">我的資訊庫</span> · 以 Markdown 撰寫，部署於 GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <noscript><p style="padding:2rem;text-align:center">此網站需要啟用 JavaScript 才能瀏覽。</p></noscript>
+
+  <!-- Markdown 渲染與程式碼高亮（CDN，固定版本） -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
