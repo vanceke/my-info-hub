@@ -3,7 +3,7 @@
 一個部署在 **GitHub Pages** 的私人筆記網站：只要把 `.md` 筆記放進 `content/分類/`，`git push` 之後，GitHub Actions 會自動更新目錄索引，親友輸入密碼就能瀏覽。
 
 - 🔒 開站密碼遮罩（SHA-256 雜湊比對，預設密碼 `1234`）
-- 🗂 左側分類樹（生活／旅遊／美食／技術）＋ 即時搜尋（標題、標籤）
+- 🗂 左側分類樹（分類底下可再分子資料夾）＋ 即時搜尋（標題、標籤）
 - 📝 Markdown 渲染（marked.js）＋ 程式碼高亮（highlight.js）＋ Frontmatter 美化
 - ⬇ 每篇文章都可「下載 .md 原始檔」
 - 📱 手機版側邊欄可收合（☰）
@@ -111,7 +111,8 @@ git push -u origin main
 
 - **修改文章**：直接編輯 `.md`（GitHub 網頁上點檔案 → ✏️ 鉛筆圖示 → Commit），流程同上。
 - **刪除文章**：刪掉 `.md` 並 commit，索引會自動移除。
-- **放圖片**：把圖片放在同一個分類資料夾（例如 `content/旅遊/images/tokyo.jpg`），文章裡寫 `![說明](images/tokyo.jpg)` 即可。
+- **放圖片**：把圖片放在筆記旁邊（例如 `content/旅遊/images/tokyo.jpg`，子資料夾裡的筆記也一樣），文章裡寫 `![說明](images/tokyo.jpg)`。路徑相對於該篇 `.md`。
+- **子資料夾**：分類底下可以再分層，例如 `content/AI/prompt/Meta_Muse/筆記.md`。側邊欄會照 `AI → prompt → Meta_Muse` 展開。分類名稱永遠是 `content/` 的第一層資料夾。
 - **連到另一篇筆記**：寫 `[看這篇](../美食/sample-food.md)`，會在網站內開啟。
 - 檔案或資料夾名稱以 `.` 或 `_` 開頭會被略過，可用來放草稿（例如 `_draft.md`）。
 - 請用 **UTF-8** 編碼存檔（VS Code、Obsidian、GitHub 網頁編輯器預設都是）。
@@ -124,7 +125,7 @@ git push -u origin main
 直接在 `content/` 底下建立新資料夾並放入至少一篇 `.md`，例如 `content/攝影/first.md`，push 後就會自動出現在側邊欄（Git 不會記錄空資料夾，所以裡面一定要有檔案）。
 
 - 想調整側邊欄的分類順序：修改 `scripts/build_index.py` 裡的 `CATEGORY_ORDER = ["生活", "旅遊", "美食", "技術"]`，沒列在裡面的分類會依名稱排在後面。
-- 深度限制：`content/分類/文章.md`（共 3 層）。放在更深的子資料夾裡的檔案不會被收錄，Actions log 會顯示警告。子題（例如技術底下的 AI、SKILL）請用 `tags` 區分。
+- 深度上限：從 `content/` 算到檔名最多 10 段（`content/AI/prompt/Meta_Muse/筆記.md` 是 5 段，會被收錄）。再深的檔案不會被收錄，Actions log 會顯示警告。
 
 ## 7. 更改密碼
 

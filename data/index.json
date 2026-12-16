@@ -18,7 +18,7 @@
     },
     {
       "name": "AI",
-      "count": 0
+      "count": 2
     }
   ],
   "articles": [
@@ -27,6 +27,7 @@
       "file": "sample-life.md",
       "path": "content/生活/sample-life.md",
       "category": "生活",
+      "folders": [],
       "tags": [
         "生活",
         "居家",
@@ -40,6 +41,7 @@
       "file": "sample-travel.md",
       "path": "content/旅遊/sample-travel.md",
       "category": "旅遊",
+      "folders": [],
       "tags": [
         "旅遊",
         "新加坡",
@@ -53,6 +55,7 @@
       "file": "sample-food.md",
       "path": "content/美食/sample-food.md",
       "category": "美食",
+      "folders": [],
       "tags": [
         "美食",
         "食譜",
@@ -66,6 +69,7 @@
       "file": "sample-ai-skill.md",
       "path": "content/技術/sample-ai-skill.md",
       "category": "技術",
+      "folders": [],
       "tags": [
         "技術",
         "AI",
@@ -74,6 +78,38 @@
       ],
       "date": "2026-12-14",
       "description": "把重複的工作流程寫成 SKILL，讓 AI 助理每次都照同樣步驟做。"
+    },
+    {
+      "title": "Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室",
+      "file": "Meta_Muse提示詞_股市報酬率比較與看盤室_一般版.md",
+      "path": "content/AI/prompt/Meta_Muse/Meta_Muse提示詞_股市報酬率比較與看盤室_一般版.md",
+      "category": "AI",
+      "folders": [
+        "prompt",
+        "Meta_Muse"
+      ],
+      "tags": [
+        "AI",
+        "Muse"
+      ],
+      "date": "2026-12-17",
+      "description": ""
+    },
+    {
+      "title": "完整 Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室",
+      "file": "Meta_Muse提示詞_股市報酬率比較與看盤室_完整版.md",
+      "path": "content/AI/prompt/Meta_Muse/Meta_Muse提示詞_股市報酬率比較與看盤室_完整版.md",
+      "category": "AI",
+      "folders": [
+        "prompt",
+        "Meta_Muse"
+      ],
+      "tags": [
+        "AI",
+        "Muse"
+      ],
+      "date": "2026-12-17",
+      "description": ""
     }
   ]
 }

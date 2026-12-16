@@ -252,6 +252,83 @@
     return safe;
   }
 
+  function sortedNames(obj) {
+    return Object.keys(obj).sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+  }
+
+  /** 依 folders 組成樹。articles 沿用索引順序（分類 → 日期新到舊 → 標題）。 */
+  function groupByFolder(items) {
+    var root = { articles: [], children: {} };
+    items.forEach(function (a) {
+      var folders = Array.isArray(a.folders) ? a.folders : [];
+      var node = root;
+      folders.forEach(function (name) {
+        if (!node.children[name]) node.children[name] = { articles: [], children: {} };
+        node = node.children[name];
+      });
+      node.articles.push(a);
+    });
+    return root;
+  }
+
+  function subtreeCount(node) {
+    var n = node.articles.length;
+    Object.keys(node.children).forEach(function (k) { n += subtreeCount(node.children[k]); });
+    return n;
+  }
+
+  function folderKey(catName, folders) {
+    return folders.length ? catName + '/' + folders.join('/') : catName;
+  }
+
+  function makeBranch(className, attr, key, label, count, q) {
+    var det = document.createElement('details');
+    det.className = className;
+    det.setAttribute(attr, key);
+    det.open = q ? true : !state.collapsed[key];
+    det.addEventListener('toggle', function () {
+      if (!$('#search').value.trim()) state.collapsed[key] = !det.open;
+    });
+    var sum = document.createElement('summary');
+    var countClass = className === 'cat' ? 'cat-count' : 'folder-count';
+    sum.innerHTML = '<span class="chev">▶</span><span aria-hidden="true">📁</span>' +
+      '<span class="node-label">' + esc(label) + '</span><span class="' + countClass + '">' + count + '</span>';
+    det.appendChild(sum);
+    return det;
+  }
+
+  function appendArticles(container, articles, q) {
+    if (!articles.length) return;
+    var ul = document.createElement('ul');
+    articles.forEach(function (a) {
+      var li = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '#' + encodePath(a.path);
+      link.setAttribute('data-path', a.path);
+      link.innerHTML = highlight(a.title, q);
+      link.title = a.title + (a.tags.length ? '\n#' + a.tags.join(' #') : '');
+      if (a.path === state.current) link.className = 'active';
+      li.appendChild(link);
+      ul.appendChild(li);
+    });
+    container.appendChild(ul);
+  }
+
+  function appendFolders(container, node, catName, folders, q) {
+    appendArticles(container, node.articles, q);
+    sortedNames(node.children).forEach(function (name) {
+      var child = node.children[name];
+      var childFolders = folders.concat([name]);
+      var key = folderKey(catName, childFolders);
+      var det = makeBranch('folder', 'data-folder', key, name, subtreeCount(child), q);
+      var body = document.createElement('div');
+      body.className = 'tree-children';
+      appendFolders(body, child, catName, childFolders, q);
+      det.appendChild(body);
+      container.appendChild(det);
+    });
+  }
+
   function renderTree() {
     var q = $('#search').value.trim().toLowerCase();
     var tree = $('#tree');
@@ -263,43 +340,44 @@
       if (q && !items.length) return;
       shown += items.length;
 
-      var det = document.createElement('details');
-      det.className = 'cat';
-      det.setAttribute('data-cat', cat.name);
-      det.open = q ? true : !state.collapsed[cat.name];
-      det.addEventListener('toggle', function () {
-        if (!$('#search').value.trim()) state.collapsed[cat.name] = !det.open;
-      });
-
-      var sum = document.createElement('summary');
-      sum.innerHTML = '<span class="chev">▶</span><span aria-hidden="true">📁</span>' +
-        '<span>' + esc(cat.name) + '</span><span class="cat-count">' + items.length + '</span>';
-      det.appendChild(sum);
-
-      var ul = document.createElement('ul');
-      items.forEach(function (a) {
-        var li = document.createElement('li');
-        var link = document.createElement('a');
-        link.href = '#' + encodePath(a.path);
-        link.setAttribute('data-path', a.path);
-        link.innerHTML = highlight(a.title, q);
-        link.title = a.title + (a.tags.length ? '\n#' + a.tags.join(' #') : '');
-        if (a.path === state.current) link.className = 'active';
-        li.appendChild(link);
-        ul.appendChild(li);
-      });
+      var det = makeBranch('cat', 'data-cat', cat.name, cat.name, items.length, q);
+      var body = document.createElement('div');
+      body.className = 'tree-children';
       if (!items.length) {
+        var ul = document.createElement('ul');
         var empty = document.createElement('li');
         empty.className = 'tree-empty';
         empty.textContent = '（尚無文章）';
         ul.appendChild(empty);
+        body.appendChild(ul);
+      } else {
+        appendFolders(body, groupByFolder(items), cat.name, [], q);
       }
-      det.appendChild(ul);
+      det.appendChild(body);
       tree.appendChild(det);
     });
 
     if (q && !shown) {
       tree.innerHTML = '<p class="tree-empty">找不到符合「' + esc(q) + '」的文章</p>';
+    }
+  }
+
+  /** 展開目前文章的分類與上層資料夾，讓深連結在側邊欄看得到。 */
+  function revealCurrent() {
+    if (!state.current) return;
+    var link = null;
+    $all('#tree a[data-path]').forEach(function (a) {
+      if (a.getAttribute('data-path') === state.current) link = a;
+    });
+    if (!link) return;
+    var el = link.parentElement;
+    while (el && el.id !== 'tree') {
+      if (el.tagName === 'DETAILS') {
+        el.open = true;
+        var key = el.getAttribute('data-folder') || el.getAttribute('data-cat');
+        if (key && !$('#search').value.trim()) state.collapsed[key] = false;
+      }
+      el = el.parentElement;
     }
   }
 
@@ -379,6 +457,24 @@
     return u && !/^([a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(u);
   }
 
+  /** 相對於筆記所在資料夾解析路徑，每一段（含中文）各自編碼。 */
+  function resolveRelative(baseDir, rel) {
+    var cut = rel.length;
+    var q = rel.indexOf('?');
+    var h = rel.indexOf('#');
+    if (q !== -1) cut = q;
+    if (h !== -1 && h < cut) cut = h;
+    var suffix = rel.slice(cut);
+    var stack = [];
+    (baseDir + rel.slice(0, cut)).split('/').forEach(function (p) {
+      var seg = p;
+      try { seg = decodeURIComponent(p); } catch (e) { /* keep */ }
+      if (seg === '..') { if (stack.length) stack.pop(); }
+      else if (seg && seg !== '.') stack.push(seg);
+    });
+    return encodePath(stack.join('/')) + suffix;
+  }
+
   function findMeta(path) {
     for (var i = 0; i < state.articles.length; i++) {
       if (state.articles[i].path === path) return state.articles[i];
@@ -393,6 +489,7 @@
     state.current = path;
     state.rawBytes = null;
     markActive();
+    revealCurrent();
     closeSidebar();
     setStatus('載入中…');
 
@@ -440,9 +537,10 @@
       }).join('') + '</span>';
     }
 
+    var place = [meta.category].concat(Array.isArray(meta.folders) ? meta.folders : [], [meta.file]);
     $('#article').innerHTML =
       '<header class="article-header">' +
-        '<div class="article-crumb">📁 ' + esc(meta.category) + ' / ' + esc(meta.file) + '</div>' +
+        '<div class="article-crumb">📁 ' + place.map(esc).join(' / ') + '</div>' +
         '<div class="article-titlebar">' +
           '<h1 class="article-title">' + esc(title) + '</h1>' +
           '<button id="downloadBtn" class="btn btn-outline download-btn" type="button" title="下載含 Frontmatter 的完整 Markdown 原始檔">⬇ 下載 .md 原始檔</button>' +
@@ -458,22 +556,16 @@
     // 相對路徑的圖片／連結，改成相對於 .md 檔所在資料夾
     $all('img', container).forEach(function (img) {
       var src = img.getAttribute('src');
-      if (isRelativeUrl(src)) img.setAttribute('src', encodePath(baseDir) + src);
+      if (isRelativeUrl(src)) img.setAttribute('src', resolveRelative(baseDir, src));
       img.setAttribute('loading', 'lazy');
     });
     $all('a[href]', container).forEach(function (a) {
       var href = a.getAttribute('href');
       if (/\.md(#.*)?$/i.test(href) && isRelativeUrl(href)) {
-        // 連到其他 .md 筆記 → 在本站內開啟
-        var stack = [];
-        (baseDir + href.replace(/#.*$/, '')).split('/').forEach(function (p) {
-          var seg = p;
-          try { seg = decodeURIComponent(p); } catch (e) { /* keep */ }
-          if (seg === '..') stack.pop(); else if (seg && seg !== '.') stack.push(seg);
-        });
-        a.setAttribute('href', '#' + encodePath(stack.join('/')));
+        // 連到其他 .md 筆記 → 在本站內開啟（每一段路徑各自編碼）
+        a.setAttribute('href', '#' + resolveRelative(baseDir, href.replace(/#.*$/, '')));
       } else if (isRelativeUrl(href)) {
-        a.setAttribute('href', encodePath(baseDir) + href);
+        a.setAttribute('href', resolveRelative(baseDir, href));
       } else if (/^https?:/i.test(href)) {
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer');

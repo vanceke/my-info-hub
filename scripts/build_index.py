@@ -6,12 +6,14 @@ build_index.py —— 掃描 content/ 底下所有 .md 筆記，產生 data/inde
 * 只使用 Python 標準函式庫，不需要 pip install 任何套件。
 * 不論從哪個目錄執行，都會以 repo 根目錄為基準：
       python scripts/build_index.py
-* 目錄深度限制（以 content/ 為第 1 層）：
-      content/(1) / 分類資料夾(2) / 筆記.md(3)
-  超過 MAX_DEPTH 的檔案不會被收錄，並在畫面上顯示警告。
-* 每篇文章擷取：檔名、相對路徑、分類、title、tags、date、description
+* 目錄深度上限（以 content/ 為第 1 段，含檔名最多 MAX_DEPTH 段）：
+      content/分類/子資料夾/…/筆記.md
+  分類永遠是 content/ 底下的第一層資料夾；再裡面的資料夾記在 folders。
+  超過上限的資料夾不會被收錄，並在畫面上顯示警告。
+* 每篇文章擷取：檔名、相對路徑、分類、folders、title、tags、date、description
     - title：Frontmatter 的 title → 內文第一個「# 標題」→ 檔名（去掉 .md）
     - tags ：支援 [a, b]、「- a」多行清單、或「a, b」字串
+    - folders：分類內的子資料夾路徑，例如 ["prompt", "Meta_Muse"]；直接放在分類下則為 []
 * 輸出內容不含時間戳記，所以筆記沒有變動時 index.json 也不會變動，
   GitHub Actions 就不會產生多餘的 commit。
 """
@@ -26,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 OUTPUT_FILE = ROOT / "data" / "index.json"
 
-MAX_DEPTH = 3  # content(1) / 分類(2) / 檔案(3)
+MAX_DEPTH = 10  # 從 content/ 算到檔名，最多 10 段（含 content 與檔名）
 CATEGORY_ORDER = ["生活", "旅遊", "美食", "技術"]  # 側邊欄顯示順序，其餘分類依名稱排在後面
 UNCATEGORIZED = "未分類"  # 直接放在 content/ 底下的 .md
 
@@ -117,9 +119,10 @@ def scan():
         dirnames[:] = sorted(d for d in dirnames if not d.startswith((".", "_")))
         if depth == 2:
             categories.add(rel_dir.parts[1])
+        # 檔案本身再多 1 段。子資料夾會讓路徑變成 depth+1，超過上限就不再往下走。
         if depth + 1 >= MAX_DEPTH:
             for d in dirnames:
-                warnings.append("略過過深的資料夾：%s/%s/（最多 %d 層）" % (rel_dir.as_posix(), d, MAX_DEPTH))
+                warnings.append("略過過深的資料夾：%s/%s/（路徑最多 %d 段）" % (rel_dir.as_posix(), d, MAX_DEPTH))
             dirnames[:] = []
 
         for name in sorted(filenames):
@@ -127,8 +130,15 @@ def scan():
                 continue
             path = dir_path / name
             rel = path.relative_to(ROOT).as_posix()    # 例如 content/旅遊/sample-travel.md
-            category = rel_dir.parts[1] if depth >= 2 else UNCATEGORIZED
-            if depth < 2:
+            if len(rel.split("/")) > MAX_DEPTH:
+                warnings.append("略過過深的檔案：%s（路徑最多 %d 段）" % (rel, MAX_DEPTH))
+                continue
+            if depth >= 2:
+                category = rel_dir.parts[1]
+                folders = list(rel_dir.parts[2:])
+            else:
+                category = UNCATEGORIZED
+                folders = []
                 categories.add(UNCATEGORIZED)
 
             text = path.read_text(encoding="utf-8-sig", errors="replace")
@@ -139,6 +149,7 @@ def scan():
                 "file": name,
                 "path": rel,
                 "category": category,
+                "folders": folders,
                 "tags": norm_tags(meta.get("tags")),
                 "date": str(meta.get("date") or "").strip(),
                 "description": str(meta.get("description") or meta.get("summary") or "").strip(),
