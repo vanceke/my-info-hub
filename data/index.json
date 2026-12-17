@@ -14,7 +14,7 @@
     },
     {
       "name": "技術",
-      "count": 1
+      "count": 2
     },
     {
       "name": "AI",
@@ -62,6 +62,22 @@
         "家常菜"
       ],
       "date": "2026-11-28",
+      "description": ""
+    },
+    {
+      "title": "Github Notes",
+      "file": "Github-application-notes.md",
+      "path": "content/技術/Github/Github-application-notes.md",
+      "category": "技術",
+      "folders": [
+        "Github"
+      ],
+      "tags": [
+        "github",
+        "push",
+        "commit"
+      ],
+      "date": "2026-12-18",
       "description": ""
     },
     {
