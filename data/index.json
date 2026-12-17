@@ -80,9 +80,9 @@
       "description": "把重複的工作流程寫成 SKILL，讓 AI 助理每次都照同樣步驟做。"
     },
     {
-      "title": "Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室",
-      "file": "Meta_Muse提示詞_股市報酬率比較與看盤室_一般版.md",
-      "path": "content/AI/prompt/Meta_Muse/Meta_Muse提示詞_股市報酬率比較與看盤室_一般版.md",
+      "title": "Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室 (Basic version)",
+      "file": "meta-muse-stock-basic.md",
+      "path": "content/AI/prompt/Meta_Muse/meta-muse-stock-basic.md",
       "category": "AI",
       "folders": [
         "prompt",
