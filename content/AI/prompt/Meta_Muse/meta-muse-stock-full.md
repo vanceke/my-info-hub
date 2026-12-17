@@ -1,5 +1,5 @@
 ---
-title: 完整 Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室
+title: 完整版 Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室 (Full version)
 tags: [AI, Muse]
 date: 2026-12-17
 ---
