@@ -14,10 +14,10 @@
   var SITE_TITLE = '我的資訊庫';
 
   /* =======================================================
-   * 【密碼設定】—— 如何更改預設密碼（預設密碼為 1234）
+   * 【密碼設定】—— 如何更改網站密碼
    *
    * 下方 PASSWORD_SHA256 存的是「密碼的 SHA-256 雜湊值」（64 個小寫 16 進位字元），
-   * 原始碼裡不會出現明文密碼。目前的值就是 "1234" 的雜湊。
+   * 原始碼裡不會出現明文密碼。目前的值是已經設定好的網站密碼雜湊。
    *
    * 更改步驟：
    *   1. 用以下任一種方式，算出「新密碼」的 SHA-256：
@@ -43,10 +43,32 @@
    *   GitHub Pages 網站與（免費方案的）repo 都是公開的，懂技術的人仍可直接開啟
    *   content/ 底下的 .md 或 data/index.json。請勿放置真正機密的資料（帳密、證件、病歷…）。
    * ======================================================= */
-  var PASSWORD_SHA256 = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+  var PASSWORD_SHA256 = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
   var AUTH_KEY = 'myInfoHub.auth';
 
   var INDEX_URL = 'data/index.json';
+
+  /* marked 12 的 GFM 刪除線規則是 ~~? ，單一個 ~ 也會配對。
+   * 中文範圍（5~10、0~100、10%~20%）會被吃成 <del>。只保留 ~~刪除線~~。 */
+  if (window.marked && typeof window.marked.use === 'function') {
+    window.marked.use({
+      tokenizer: {
+        del: function (src) {
+          var cap = /^(~~)(?=[^\s~])([\s\S]*?[^\s~])~~(?=[^~]|$)/.exec(src);
+          if (cap) {
+            return {
+              type: 'del',
+              raw: cap[0],
+              text: cap[2],
+              tokens: this.lexer.inlineTokens(cap[2])
+            };
+          }
+          // 回傳 undefined，不要回傳 false：marked 會把 false 當成「改回預設規則」，
+          // 而預設規則會把單一個 ~ 也配成刪除線。
+        }
+      }
+    });
+  }
 
   /* ---------- 小工具 ---------- */
   function $(sel, el) { return (el || document).querySelector(sel); }
@@ -64,7 +86,7 @@
     categories: [],
     current: null,      // 目前顯示的文章 path
     rawBytes: null,     // 目前文章的原始檔位元組（供下載用，完整保留）
-    collapsed: {}       // 使用者手動收合的分類
+    collapsed: {}       // false＝使用者展開；未設定或 true＝收合。預設全部收合。
   };
 
   /* =======================================================
@@ -285,15 +307,23 @@
     var det = document.createElement('details');
     det.className = className;
     det.setAttribute(attr, key);
-    det.open = q ? true : !state.collapsed[key];
-    det.addEventListener('toggle', function () {
-      if (!$('#search').value.trim()) state.collapsed[key] = !det.open;
-    });
     var sum = document.createElement('summary');
     var countClass = className === 'cat' ? 'cat-count' : 'folder-count';
     sum.innerHTML = '<span class="chev">▶</span><span aria-hidden="true">📁</span>' +
       '<span class="node-label">' + esc(label) + '</span><span class="' + countClass + '">' + count + '</span>';
     det.appendChild(sum);
+    // 點擊當下 open 還沒翻轉。搜尋中的暫時展開不寫進收合狀態。
+    sum.addEventListener('click', function () {
+      if (state.rendering || $('#search').value.trim()) return;
+      state.collapsed[key] = det.open;
+    });
+    det.addEventListener('toggle', function () {
+      // 重建樹時拆掉舊節點也會冒出 toggle；那不是使用者點擊。
+      if (state.rendering || !det.isConnected) return;
+      if (!$('#search').value.trim()) state.collapsed[key] = !det.open;
+    });
+    // 搜尋時展開有結果的分類／子資料夾；否則只維持使用者手動展開的項目。
+    det.open = q ? true : state.collapsed[key] === false;
     return det;
   }
 
@@ -332,6 +362,7 @@
   function renderTree() {
     var q = $('#search').value.trim().toLowerCase();
     var tree = $('#tree');
+    state.rendering = true;
     tree.innerHTML = '';
     var shown = 0;
 
@@ -360,25 +391,7 @@
     if (q && !shown) {
       tree.innerHTML = '<p class="tree-empty">找不到符合「' + esc(q) + '」的文章</p>';
     }
-  }
-
-  /** 展開目前文章的分類與上層資料夾，讓深連結在側邊欄看得到。 */
-  function revealCurrent() {
-    if (!state.current) return;
-    var link = null;
-    $all('#tree a[data-path]').forEach(function (a) {
-      if (a.getAttribute('data-path') === state.current) link = a;
-    });
-    if (!link) return;
-    var el = link.parentElement;
-    while (el && el.id !== 'tree') {
-      if (el.tagName === 'DETAILS') {
-        el.open = true;
-        var key = el.getAttribute('data-folder') || el.getAttribute('data-cat');
-        if (key && !$('#search').value.trim()) state.collapsed[key] = false;
-      }
-      el = el.parentElement;
-    }
+    state.rendering = false;
   }
 
   function markActive() {
@@ -489,7 +502,6 @@
     state.current = path;
     state.rawBytes = null;
     markActive();
-    revealCurrent();
     closeSidebar();
     setStatus('載入中…');
 
