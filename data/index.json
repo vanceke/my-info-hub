@@ -96,9 +96,9 @@
       "description": ""
     },
     {
-      "title": "完整 Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室",
-      "file": "Meta_Muse提示詞_股市報酬率比較與看盤室_完整版.md",
-      "path": "content/AI/prompt/Meta_Muse/Meta_Muse提示詞_股市報酬率比較與看盤室_完整版.md",
+      "title": "完整版 Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室 (Full version)",
+      "file": "meta-muse-stock-full.md",
+      "path": "content/AI/prompt/Meta_Muse/meta-muse-stock-full.md",
       "category": "AI",
       "folders": [
         "prompt",
