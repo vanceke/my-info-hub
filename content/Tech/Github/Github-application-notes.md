@@ -4,7 +4,6 @@ tags: [github, push, commit]
 date: 2026-12-18
 ---
 
-
 # GitHub Tips : Account info
 
 我看到你的 GitHub 帳號是 `vanceke`，目前還沒有部落格用的 repo。最順的做法是開一個叫 `vanceke.github.io` 的 repo，網址就會是 `https://vanceke.github.io`。
@@ -13,9 +12,9 @@ date: 2026-12-18
 
 # GitHub Tips : github.dev 版本 
 
-https://github.com/vanceke/my-info-hub
+https://github.com/vanceke/travel
 
-=> https://github.dev/vanceke/my-info-hub
+=> https://github.dev/vanceke/travel
 
 https://github.dev/vanceke/my-info-hub
 
@@ -30,7 +29,7 @@ https://github.dev/vanceke/my-info-hub
 等藍色數字消失，就代表全部修改都已經正式存進 GitHub 了。
 
 
-# GitHub Tips : Edit by dev VSCode
+# GitHub Tips : Rename folder
 
 GitHub 一般網頁版沒有直接「重新命名資料夾」的按鈕，最簡單的做法是用線上版 VS Code（`github.dev`）一次改整個資料夾：
 
