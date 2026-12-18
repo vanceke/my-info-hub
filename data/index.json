@@ -1,114 +1,27 @@
 {
   "categories": [
     {
-      "name": "生活",
-      "count": 1
-    },
-    {
-      "name": "旅遊",
-      "count": 2
-    },
-    {
-      "name": "美食",
-      "count": 1
-    },
-    {
-      "name": "技術",
-      "count": 2
-    },
-    {
       "name": "AI",
+      "count": 2
+    },
+    {
+      "name": "Food",
+      "count": 1
+    },
+    {
+      "name": "Life",
+      "count": 1
+    },
+    {
+      "name": "Tech",
+      "count": 2
+    },
+    {
+      "name": "Travel",
       "count": 2
     }
   ],
   "articles": [
-    {
-      "title": "每週居家整理清單",
-      "file": "sample-life.md",
-      "path": "content/生活/sample-life.md",
-      "category": "生活",
-      "folders": [],
-      "tags": [
-        "生活",
-        "居家",
-        "清單"
-      ],
-      "date": "2026-12-12",
-      "description": "週末花一個小時，把家裡維持在舒服的狀態。"
-    },
-    {
-      "title": "新加坡行程建議修改 By Meta Muse",
-      "file": "singapore-travel-modify.md",
-      "path": "content/旅遊/singapore-travel-modify.md",
-      "category": "旅遊",
-      "folders": [],
-      "tags": [
-        "旅遊",
-        "新加坡",
-        "自由行"
-      ],
-      "date": "2026-12-18",
-      "description": "2027 年 1 月底新加坡自由行，住 Hotel Mi Bencoolen。"
-    },
-    {
-      "title": "新加坡五天四夜行程筆記",
-      "file": "sample-travel.md",
-      "path": "content/旅遊/sample-travel.md",
-      "category": "旅遊",
-      "folders": [],
-      "tags": [
-        "旅遊",
-        "新加坡",
-        "自由行"
-      ],
-      "date": "2026-12-08",
-      "description": "2027 年 1 月底新加坡自由行，住 Hotel Mi Bencoolen。"
-    },
-    {
-      "title": "家常番茄炒蛋（不出水版）",
-      "file": "sample-food.md",
-      "path": "content/美食/sample-food.md",
-      "category": "美食",
-      "folders": [],
-      "tags": [
-        "美食",
-        "食譜",
-        "家常菜"
-      ],
-      "date": "2026-11-28",
-      "description": ""
-    },
-    {
-      "title": "Github Notes",
-      "file": "Github-application-notes.md",
-      "path": "content/技術/Github/Github-application-notes.md",
-      "category": "技術",
-      "folders": [
-        "Github"
-      ],
-      "tags": [
-        "github",
-        "push",
-        "commit"
-      ],
-      "date": "2026-12-18",
-      "description": ""
-    },
-    {
-      "title": "AI 助理 SKILL 撰寫筆記",
-      "file": "sample-ai-skill.md",
-      "path": "content/技術/sample-ai-skill.md",
-      "category": "技術",
-      "folders": [],
-      "tags": [
-        "技術",
-        "AI",
-        "SKILL",
-        "Python"
-      ],
-      "date": "2026-12-14",
-      "description": "把重複的工作流程寫成 SKILL，讓 AI 助理每次都照同樣步驟做。"
-    },
     {
       "title": "Prompt for Meta Muse space – 股市報酬率比較與全方位技術看盤室 (Basic version)",
       "file": "meta-muse-stock-basic.md",
@@ -140,6 +53,93 @@
       ],
       "date": "2026-12-17",
       "description": ""
+    },
+    {
+      "title": "家常番茄炒蛋（不出水版）",
+      "file": "sample-food.md",
+      "path": "content/Food/sample-food.md",
+      "category": "Food",
+      "folders": [],
+      "tags": [
+        "美食",
+        "食譜",
+        "家常菜"
+      ],
+      "date": "2026-11-28",
+      "description": ""
+    },
+    {
+      "title": "每週居家整理清單",
+      "file": "sample-life.md",
+      "path": "content/Life/sample-life.md",
+      "category": "Life",
+      "folders": [],
+      "tags": [
+        "生活",
+        "居家",
+        "清單"
+      ],
+      "date": "2026-12-12",
+      "description": "週末花一個小時，把家裡維持在舒服的狀態。"
+    },
+    {
+      "title": "Github Notes",
+      "file": "Github-application-notes.md",
+      "path": "content/Tech/Github/Github-application-notes.md",
+      "category": "Tech",
+      "folders": [
+        "Github"
+      ],
+      "tags": [
+        "github",
+        "push",
+        "commit"
+      ],
+      "date": "2026-12-18",
+      "description": ""
+    },
+    {
+      "title": "AI 助理 SKILL 撰寫筆記",
+      "file": "sample-ai-skill.md",
+      "path": "content/Tech/sample-ai-skill.md",
+      "category": "Tech",
+      "folders": [],
+      "tags": [
+        "技術",
+        "AI",
+        "SKILL",
+        "Python"
+      ],
+      "date": "2026-12-14",
+      "description": "把重複的工作流程寫成 SKILL，讓 AI 助理每次都照同樣步驟做。"
+    },
+    {
+      "title": "新加坡行程建議修改 By Meta Muse",
+      "file": "singapore-travel-modify.md",
+      "path": "content/Travel/singapore-travel-modify.md",
+      "category": "Travel",
+      "folders": [],
+      "tags": [
+        "旅遊",
+        "新加坡",
+        "自由行"
+      ],
+      "date": "2026-12-18",
+      "description": "2027 年 1 月底新加坡自由行，住 Hotel Mi Bencoolen。"
+    },
+    {
+      "title": "新加坡五天四夜行程筆記",
+      "file": "sample-travel.md",
+      "path": "content/Travel/sample-travel.md",
+      "category": "Travel",
+      "folders": [],
+      "tags": [
+        "旅遊",
+        "新加坡",
+        "自由行"
+      ],
+      "date": "2026-12-08",
+      "description": "2027 年 1 月底新加坡自由行，住 Hotel Mi Bencoolen。"
     }
   ]
 }
