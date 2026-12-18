@@ -5,11 +5,39 @@ date: 2026-12-18
 ---
 
 
-# GitHub Account info
+# GitHub Tips : Account info
 
 我看到你的 GitHub 帳號是 `vanceke`，目前還沒有部落格用的 repo。最順的做法是開一個叫 `vanceke.github.io` 的 repo，網址就會是 `https://vanceke.github.io`。
 
 麻煩你點 [在 GitHub 建立 vanceke.github.io](https://github.com/new?name=vanceke.github.io&visibility=public)，設成 Public，並勾選「Add a README file」，建好後跟我說一聲，我就開始幫你把整個部落格架起來，包含自動部署到 GitHub Pages。
+
+# GitHub Tips : github.dev 版本 
+
+https://github.com/vanceke/my-info-hub
+
+=> https://github.dev/vanceke/my-info-hub
+
+https://github.dev/vanceke/my-info-hub
+
+=> https://github.dev/vanceke/my-info-hub
+
+在 `github.dev` 編輯時會自動暫存（也可以按 `Ctrl+S`），但這只是存在瀏覽器裡；要**真正存回 GitHub 並更新網站**，最後一定要做 **Commit & Push**：
+
+1. 點畫面最左側直排工具列第 3 個**分支圖示（Source Control）**，上面會有藍色數字顯示你改了幾個檔案。
+2. 在上方訊息框輸入一行說明（例如 `update files`）。
+3. 按下方的藍色按鈕 **Commit & Push**（或上方的勾勾 `✓`）。
+
+等藍色數字消失，就代表全部修改都已經正式存進 GitHub 了。
+
+
+# GitHub Tips : Edit by dev VSCode
+
+GitHub 一般網頁版沒有直接「重新命名資料夾」的按鈕，最簡單的做法是用線上版 VS Code（`github.dev`）一次改整個資料夾：
+
+1. 到你的 [my-info-hub](https://github.com/vanceke/my-info-hub) 頁面，直接按鍵盤上的句點 `.`（或開 [github.dev 版本](https://github.dev/vanceke/my-info-hub)）。
+2. 在左側檔案列表展開 `content`，對 `旅遊` 按右鍵選 **Rename**，改成 `Travel` 後按 Enter。
+3. 點左側的 Source Control（分支圖示），輸入一行說明，按 **Commit & Push**，裡面的檔案就會整批搬過去。
+
 
 # Vance GitHub  `travel` repo stuff
 
