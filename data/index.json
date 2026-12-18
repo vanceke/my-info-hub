@@ -6,7 +6,7 @@
     },
     {
       "name": "旅遊",
-      "count": 1
+      "count": 2
     },
     {
       "name": "美食",
@@ -35,6 +35,20 @@
       ],
       "date": "2026-12-12",
       "description": "週末花一個小時，把家裡維持在舒服的狀態。"
+    },
+    {
+      "title": "新加坡行程建議修改 By Meta Muse",
+      "file": "singapore-travel-modify.md",
+      "path": "content/旅遊/singapore-travel-modify.md",
+      "category": "旅遊",
+      "folders": [],
+      "tags": [
+        "旅遊",
+        "新加坡",
+        "自由行"
+      ],
+      "date": "2026-12-18",
+      "description": "2027 年 1 月底新加坡自由行，住 Hotel Mi Bencoolen。"
     },
     {
       "title": "新加坡五天四夜行程筆記",
